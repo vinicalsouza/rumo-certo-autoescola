@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Rumo Certo Autoescola — site de demonstração de autoescola fictícia em São Roque-SP.">
+<title>Rumo Certo Autoescola — São Roque-SP | Site de Demonstração</title>
+<style>
+:root{--bg:#f5f6f2;--surface:#ffffff;--surface2:#e8ece0;--text:#22271c;--muted:#4e5a43;--accent:#3d6b00;--accent2:#8a5a00;--border:#d3dcc4;--header:#ffffff;--shadow:0 4px 18px rgba(0,0,0,.08);--radius:16px}
+@media (prefers-color-scheme: dark){:root{--bg:#161a13;--surface:#21261d;--surface2:#2c3326;--text:#f0f4e8;--muted:#c2cdb2;--accent:#9ed45f;--accent2:#f0b64f;--border:#45523a;--header:#1c2118;--shadow:0 4px 18px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1120px,92%);margin:0 auto}
+.demo-badge{position:fixed;bottom:14px;right:14px;z-index:60;background:var(--accent);color:#fff;font-weight:700;font-size:.82rem;padding:.55rem .9rem;border-radius:999px;box-shadow:var(--shadow)}
+.topbar{background:var(--accent);color:#fff;text-align:center;font-size:.85rem;padding:.4rem 1rem}
+header.site-header{position:sticky;top:0;z-index:50;background:var(--header);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{font-size:1.35rem;font-weight:800;color:var(--text)}
+.logo span{color:var(--accent)}
+nav.main-nav ul{display:flex;gap:1.2rem;list-style:none}
+nav.main-nav a{color:var(--text);font-weight:600}
+.menu-btn{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.5rem .8rem;font-size:1.1rem;cursor:pointer;color:var(--text)}
+.hero{padding:3rem 0 2rem}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-size:2.4rem;line-height:1.15;margin-bottom:1rem}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--muted);margin-bottom:1.4rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:.8rem 1.4rem;border-radius:999px;font-weight:700;border:none;cursor:pointer;font-size:1rem}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.hero img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+section{padding:2.8rem 0}
+section h2{font-size:1.9rem;margin-bottom:.5rem}
+.section-sub{color:var(--muted);margin-bottom:1.6rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.1rem}
+.card-body h3{margin-bottom:.4rem}
+.card-body p{color:var(--muted);font-size:.95rem}
+.price{font-weight:800;color:var(--accent);margin-top:.6rem}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.filter-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:.5rem 1rem;border-radius:999px;cursor:pointer;font-weight:600}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search-row{margin-bottom:1.4rem}
+.search-row label{font-weight:700;display:block;margin-bottom:.3rem}
+.search-row input,form.sim-form input,form.sim-form select{width:100%;padding:.7rem .9rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:1rem}
+.sim-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.sim-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+form.sim-form{display:grid;gap:1rem}
+form.sim-form label{font-weight:700;display:block;margin-bottom:.3rem}
+.result-box{background:var(--surface2);border:1px dashed var(--accent);border-radius:var(--radius);padding:1.4rem;min-height:180px}
+.result-box h3{margin-bottom:.6rem}
+.hidden{display:none}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.testimonial{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.stars{color:var(--accent2);font-size:1.1rem;letter-spacing:.1rem;margin-bottom:.5rem}
+.testimonial p{color:var(--muted)}
+.testimonial .author{margin-top:.8rem;font-weight:700}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.contact-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem}
+.contact-box h3{margin-bottom:.8rem}
+.contact-box ul{list-style:none}
+.contact-box li{margin-bottom:.5rem;color:var(--muted)}
+footer.site-footer{background:var(--surface2);border-top:1px solid var(--border);padding:2rem 0;margin-top:1rem}
+footer.site-footer p{color:var(--muted);font-size:.92rem;margin-bottom:.5rem;text-align:center}
+@media (max-width:760px){.hero-grid,.sim-wrap,.contact-grid{grid-template-columns:1fr}.hero h1{font-size:1.9rem}.menu-btn{display:block}nav.main-nav{display:none;width:100%}nav.main-nav.open{display:block}nav.main-nav ul{flex-direction:column;padding:1rem 0}.header-inner{flex-wrap:wrap}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-color-scheme: dark){.btn,.filter-btn.active,.topbar,.demo-badge{color:#16200c}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}html{scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<div class="topbar">Site de demonstração • Portfólio — negócio fictício, sem atendimento real</div>
+<div class="demo-badge">Site de demonstração • Portfólio</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#inicio">Rumo<span>Certo</span> Autoescola</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#cursos">Cursos e categorias</a></li>
+        <li><a href="#simular">Simular matrícula</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="inicio">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <h1 id="hero-title">Sua habilitação com aulas claras e sem enrolação em <em>São Roque</em></h1>
+        <p>Autoescola fictícia criada para demonstração de portfólio. Primeira habilitação, adição de categoria e reciclagem apresentados de forma clara — nenhum curso, preço ou matrícula aqui é real.</p>
+        <p><a class="btn" href="#simular">Simular matrícula</a> <a class="btn secondary" href="#cursos">Ver cursos</a></p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Aluno dirigindo um carro durante aula prática de direção">
+    </div>
+  </section>
+  <section id="cursos" aria-labelledby="cursos-title">
+    <div class="container">
+      <h2 id="cursos-title">Cursos e categorias</h2>
+      <p class="section-sub">Cursos fictícios de demonstração, com valores apenas ilustrativos. Use os filtros ou a busca para encontrar um curso.</p>
+      <div class="filters" role="group" aria-label="Filtrar cursos por tipo">
+        <button class="filter-btn active" type="button" data-filter="todos">Todos</button>
+        <button class="filter-btn" type="button" data-filter="primeira">Primeira habilitação</button>
+        <button class="filter-btn" type="button" data-filter="adicao">Adição de categoria</button>
+        <button class="filter-btn" type="button" data-filter="renovacao">Renovação e reciclagem</button>
+      </div>
+      <div class="search-row">
+        <label for="busca">Buscar curso</label>
+        <input type="search" id="busca" placeholder="Ex.: categoria B, moto, reciclagem...">
+      </div>
+      <div class="cards" id="listaCursos">
+        <article class="card" data-cat="primeira" data-name="primeira habilitação categoria b carro">
+          <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Carro usado nas aulas práticas da categoria B">
+          <div class="card-body">
+            <h3>Primeira habilitação — Categoria B (carro)</h3>
+            <p>Curso teórico, aulas práticas em carro e acompanhamento até o exame prático, com etapas explicadas desde a matrícula.</p>
+            <p class="price">A partir de R$ 1.800 (ilustrativo)</p>
+          </div>
+        </article>
+        <article class="card" data-cat="primeira" data-name="primeira habilitação categoria a moto motocicleta">
+          <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Veículo em rua durante treinamento de direção">
+          <div class="card-body">
+            <h3>Primeira habilitação — Categoria A (moto)</h3>
+            <p>Formação para motociclistas com pista de treinamento, aulas práticas progressivas e orientações de segurança.</p>
+            <p class="price">A partir de R$ 1.400 (ilustrativo)</p>
+          </div>
+        </article>
+        <article class="card" data-cat="adicao" data-name="adição categoria ab carro moto">
+          <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Painel de carro visto do banco do motorista durante aula">
+          <div class="card-body">
+            <h3>Adição de categoria — A, B ou AB</h3>
+            <p>Para quem já tem habilitação e quer adicionar carro, moto ou as duas categorias, com aproveitamento do processo anterior.</p>
+            <p class="price">A partir de R$ 900 (ilustrativo)</p>
+          </div>
+        </article>
+        <article class="card" data-cat="renovacao" data-name="renovação reciclagem cnh suspensa">
+          <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Volante de carro durante aula prática de direção">
+          <div class="card-body">
+            <h3>Renovação e reciclagem de CNH</h3>
+            <p>Curso de reciclagem e orientações para renovação, com material de estudo e simulados teóricos de demonstração.</p>
+            <p class="price">A partir de R$ 350 (ilustrativo)</p>
+          </div>
+        </article>
+      </div>
+      <p id="semResultado" class="hidden">Nenhum curso encontrado para essa busca.</p>
+    </div>
+  </section>
+  <section id="simular" aria-labelledby="simular-title">
+    <div class="container">
+      <h2 id="simular-title">Simule sua matrícula</h2>
+      <p class="section-sub">Escolha o curso, a quantidade de aulas extras e o parcelamento. A simulação mostra uma estimativa ilustrativa — nada é enviado de verdade.</p>
+      <div class="sim-wrap">
+        <div class="sim-box">
+          <form class="sim-form" id="simForm">
+            <div>
+              <label for="curso">Curso desejado</label>
+              <select id="curso" required>
+                <option value="" selected>Selecione...</option>
+                <option value="b" data-preco="1800" data-nome="Primeira habilitação — Categoria B">Categoria B (carro) — R$ 1.800</option>
+                <option value="a" data-preco="1400" data-nome="Primeira habilitação — Categoria A">Categoria A (moto) — R$ 1.400</option>
+                <option value="ab" data-preco="2400" data-nome="Primeira habilitação — Categoria AB">Categoria AB (carro + moto) — R$ 2.400</option>
+                <option value="adicao" data-preco="900" data-nome="Adição de categoria">Adição de categoria — R$ 900</option>
+                <option value="reciclagem" data-preco="350" data-nome="Renovação e reciclagem">Renovação e reciclagem — R$ 350</option>
+              </select>
+            </div>
+            <div>
+              <label for="aulas">Aulas práticas extras</label>
+              <select id="aulas">
+                <option value="0" selected>Nenhuma</option>
+                <option value="2">2 aulas extras (+ R$ 240)</option>
+                <option value="5">5 aulas extras (+ R$ 600)</option>
+                <option value="10">10 aulas extras (+ R$ 1.200)</option>
+              </select>
+            </div>
+            <div>
+              <label for="parcelas">Parcelamento desejado</label>
+              <select id="parcelas">
+                <option value="1" selected>À vista</option>
+                <option value="3">3x sem juros (ilustrativo)</option>
+                <option value="6">6x sem juros (ilustrativo)</option>
+                <option value="10">10x sem juros (ilustrativo)</option>
+              </select>
+            </div>
+            <div>
+              <label for="nome">Seu nome (apenas para o resumo)</label>
+              <input type="text" id="nome" autocomplete="name" placeholder="Ex.: Maria Silva">
+            </div>
+            <button class="btn" type="submit">Ver estimativa e resumo</button>
+          </form>
+        </div>
+        <div class="result-box" id="resultado" aria-live="polite">
+          <h3>Sua estimativa aparece aqui</h3>
+          <p>Preencha o formulário ao lado para ver o valor ilustrativo, a parcela estimada e o resumo da matrícula simulada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="depoimentos" aria-labelledby="depoimentos-title">
+    <div class="container">
+      <h2 id="depoimentos-title">Depoimentos fictícios</h2>
+      <p class="section-sub">Depoimentos inventados apenas para demonstrar o layout — não são de alunos reais.</p>
+      <div class="testimonials">
+        <div class="testimonial">
+          <p class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</p>
+          <p>“Instrutor calmo e cada etapa explicada antes da aula. Foi só uma demonstração, mas o site passa exatamente essa confiança.”</p>
+          <p class="author">Aluna fictícia — Categoria B</p>
+        </div>
+        <div class="testimonial">
+          <p class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</p>
+          <p>“Gostei de ver o valor ilustrativo e o parcelamento logo na simulação, sem precisar ligar para perguntar.”</p>
+          <p class="author">Aluno fictício — Categoria A</p>
+        </div>
+        <div class="testimonial">
+          <p class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</p>
+          <p>“Site leve no celular, letra boa e botão de matrícula fácil de achar. É o que uma autoescola de bairro precisa.”</p>
+          <p class="author">Aluna fictícia — Reciclagem</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="contato" aria-labelledby="contato-title">
+    <div class="container">
+      <h2 id="contato-title">Contato e endereço fictícios</h2>
+      <p class="section-sub">Dados inventados para demonstração. Não ligue nem compareça: a autoescola não existe.</p>
+      <div class="contact-grid">
+        <div class="contact-box">
+          <h3>Endereço fictício</h3>
+          <ul>
+            <li>Avenida Central, 456 — Centro</li>
+            <li>São Roque-SP (endereço fictício)</li>
+            <li>Seg a sex, 8h às 18h • Sáb, 8h às 12h</li>
+          </ul>
+        </div>
+        <div class="contact-box">
+          <h3>Canais fictícios</h3>
+          <ul>
+            <li>Telefone fictício: (11) 90000-0000</li>
+            <li>E-mail fictício: contato@rumocerto.example</li>
+            <li>WhatsApp fictício no mesmo número</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Rumo Certo Autoescola</strong> — site de demonstração de portfólio. Negócio, pessoas, preços e depoimentos são fictícios.</p>
+    <p>Desenvolvido por Vinícius Almendanha de Souza — Analista de Suporte de TI e estudante de Sistemas para Internet na FATEC São Roque. HTML, CSS e JavaScript puro.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var menuBtn=document.getElementById('menuBtn');
+  var nav=document.getElementById('mainNav');
+  menuBtn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var filtroAtual='todos';
+  var busca=document.getElementById('busca');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('#listaCursos .card'));
+  var sem=document.getElementById('semResultado');
+  function aplicar(){
+    var termo=(busca.value||'').toLowerCase();
+    var visiveis=0;
+    cards.forEach(function(card){
+      var okCat=(filtroAtual==='todos'||card.getAttribute('data-cat')===filtroAtual);
+      var okBusca=(!termo||(card.getAttribute('data-name')+' '+card.textContent).toLowerCase().indexOf(termo)!==-1);
+      var show=okCat&&okBusca;
+      card.classList.toggle('hidden',!show);
+      if(show)visiveis++;
+    });
+    sem.classList.toggle('hidden',visiveis!==0);
+  }
+  document.querySelectorAll('.filter-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      filtroAtual=btn.getAttribute('data-filter');
+      aplicar();
+    });
+  });
+  busca.addEventListener('input',aplicar);
+  function moeda(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+  document.getElementById('simForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var sel=document.getElementById('curso');
+    var opt=sel.options[sel.selectedIndex];
+    var preco=parseFloat(opt.getAttribute('data-preco')||'0');
+    var nomeCurso=opt.getAttribute('data-nome')||opt.textContent;
+    var aulas=parseInt(document.getElementById('aulas').value,10)||0;
+    var extra=aulas*120;
+    var total=preco+extra;
+    var parcelas=parseInt(document.getElementById('parcelas').value,10)||1;
+    var nome=(document.getElementById('nome').value||'').trim();
+    var parcela=total/parcelas;
+    var html='<h3>Resumo da simulação</h3>';
+    if(nome)html+='<p><strong>Nome:</strong> '+nome.replace(/</g,'')+'</p>';
+    html+='<p><strong>Curso:</strong> '+nomeCurso+'</p>';
+    html+='<p><strong>Aulas extras:</strong> '+aulas+' ('+moeda(extra)+')</p>';
+    html+='<p><strong>Total ilustrativo:</strong> '+moeda(total)+'</p>';
+    html+='<p><strong>Parcelamento:</strong> '+parcelas+'x de '+moeda(parcela)+' (ilustrativo)</p>';
+    html+='<p>Isso é apenas uma simulação de demonstração — nenhuma matrícula foi feita e nenhum dado foi enviado.</p>';
+    document.getElementById('resultado').innerHTML=html;
+  });
+})();
+</script>
+</body>
+</html>
